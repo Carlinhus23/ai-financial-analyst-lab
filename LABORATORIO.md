@@ -186,7 +186,11 @@ Loop parado por Carlos el 07-11-2026 tras la idea 15 (la 16 no se empezó).
   carpeta, explicado "para alguien de 17 años", adaptado al lab (marca
   "Lab:" lo que no está en el principal) · `9aa6b5d` · 1/5. Guía: mejora 25 (en
   `GUIA_PENDIENTE.md` hasta que vuelva Claude Docs).
-Loop reanudado el 23-12-2026. Siguiente: idea 16.
+Loop reanudado el 23-12-2026 (Claude Docs vuelve: mejora 25 ya en la guía).
+- Idea 16 · "Pedir otra comparación" (guía: mejora 26; `comparar_empresas(...,
+  nueva)`, `&nueva=1`) · `77bf05f` · 1/5 (23-12-2026). Depende de 10, 17, 21, 23.
+Siguiente: idea 17. Ojo: en PowerShell, no usar `2>&1` con fin.ps1 (los avisos
+de git salen como error aunque el commit y el push funcionen).
 Para probar algo que solo se ve al desplazarse: copiar la página con curl al
 scratchpad, añadir un <script> que haga scrollTop/scrollLeft, y capturar con
 --virtual-time-budget=3000 (las anclas #X en Edge sin ventana no son fiables).
@@ -197,8 +201,8 @@ plantillas) y captura con Edge sin ventana:
 Web del lab para Carlos: `runserver 8001 --noreload` en segundo plano (el
 recargador automático no detectó cambios): reiniciarla tras cada mejora.
 
-Guía: tabla de mejoras `mrvek3gz8sk.80432` (cambia de id si se reescribe).
+Guía: tabla de mejoras `mrvek3gz8sk.80432` (cambia de id si se reescribe). Filas: insert `as: blocks` con `side: end` sobre la tabla.
 Ejemplos con cifras en la guía: sacarlas SIEMPRE de los datos reales.
 Para añadir una fila, LEER antes la tabla (`view` + `parentId`): si Carlos ha
 cambiado alguna Decisión, conservarla (mismo `index` en su dropdown). Secciones
-`### N.` al final de la pestaña (insert en root, end). Última rev: 44.
+`### N.` al final de la pestaña (insert en root, end). Última rev: 46.
