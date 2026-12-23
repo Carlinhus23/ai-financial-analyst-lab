@@ -311,6 +311,30 @@ def test_csv_de_empresa_sin_datos_da_404(client, db_con_aapl):
     assert client.get("/empresa/MSFT/csv/").status_code == 404
 
 
+def test_csv_de_comparar_trae_una_fila_por_empresa(client, db_con_aapl):
+    respuesta = client.get("/comparar/csv/")
+
+    assert respuesta.status_code == 200
+    assert 'filename="comparar_ratios.csv"' in respuesta["Content-Disposition"]
+    texto = respuesta.content.decode("utf-8")
+    assert texto.startswith("﻿")
+    cabecera, fila = texto.lstrip("﻿").splitlines()
+    assert cabecera.startswith("Empresa;Sector;Ejercicio;PER;Deuda / activos;")
+    assert fila.startswith("AAPL;Technology;")
+    assert ";20,0000;0,2500;" in fila  # PER y deuda / activos
+    assert "/comparar/csv/" in client.get("/comparar/").text
+
+
+def test_csv_de_comparar_sin_base_de_datos_solo_trae_la_cabecera(
+    client, tmp_path, settings
+):
+    settings.RUTA_DUCKDB = tmp_path / "no_existe.duckdb"
+
+    texto = client.get("/comparar/csv/").content.decode("utf-8")
+
+    assert len(texto.lstrip("﻿").splitlines()) == 1  # solo la cabecera
+
+
 def test_pagina_empresa_enlaza_el_csv(client, db_con_aapl):
     assert "/empresa/AAPL/csv/" in client.get("/empresa/AAPL/").text
 

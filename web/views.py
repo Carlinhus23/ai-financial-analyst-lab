@@ -1,5 +1,6 @@
 import math
 
+import pandas as pd
 from django.conf import settings
 from django.http import Http404, HttpResponse
 from django.shortcuts import render
@@ -231,12 +232,27 @@ def empresa_csv(request, symbol):
     tabla = ratios[["fiscal_year", *NOMBRES_RATIOS]].rename(
         columns={"fiscal_year": "Ejercicio", **NOMBRES_RATIOS}
     )
+    return _respuesta_csv(tabla, f"{symbol}_ratios.csv")
+
+
+def comparar_csv(request):
+    # La tabla de Comparar en CSV: una fila por empresa (su último ejercicio),
+    # con sector, PER y ratios. Sin las medianas: son fáciles de sacar en Excel.
+    columnas = {"per": "PER", **NOMBRES_RATIOS}
+    datos = obtener_comparacion(_ruta_db()) if _empresas_disponibles() else []
+    nombres = {"symbol": "Empresa", "sector": "Sector", "fiscal_year": "Ejercicio"}
+    tabla = pd.DataFrame(datos, columns=[*nombres, *columnas])
+    tabla = tabla.rename(columns={**nombres, **columnas})
+    return _respuesta_csv(tabla, "comparar_ratios.csv")
+
+
+def _respuesta_csv(tabla, nombre_archivo):
     # ";" y coma decimal: es lo que espera Excel en español. "﻿" al
     # principio le dice a Excel que el texto es UTF-8 (si no, rompe las tildes).
     texto = tabla.to_csv(index=False, sep=";", decimal=",", float_format="%.4f")
     respuesta = HttpResponse("﻿" + texto, content_type="text/csv; charset=utf-8")
     # "attachment": el navegador lo descarga en vez de enseñarlo.
-    respuesta["Content-Disposition"] = f'attachment; filename="{symbol}_ratios.csv"'
+    respuesta["Content-Disposition"] = f'attachment; filename="{nombre_archivo}"'
     return respuesta
 
 

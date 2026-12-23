@@ -20,6 +20,7 @@
 | `/empresa/AAPL/` | `empresa` | `empresa.html` | Precio, capitalización y PER en grande; ratios por bloques con minigráfico, fórmula al pasar el ratón y mediana del sector; estados financieros; enlace a los 10-K; botón de IA. |
 | `/empresa/AAPL/csv/` | `empresa_csv` | — | Descarga los ratios en un CSV que Excel abre bien. |
 | `/comparar/` | `comparar` | `comparar.html` | El último año de todas las empresas, con mediana por sector y orden por cualquier ratio. |
+| `/comparar/csv/` | `comparar_csv` | — | **Lab:** la tabla de Comparar en CSV (una fila por empresa, sin medianas). |
 | `/comparar/ia/?a=AAPL&b=MSFT` | `comparar_ia` | `comparar_ia.html` | La IA compara dos empresas; `&nueva=1` (botón "Pedir otra comparación") ignora la guardada. |
 | `/metodologia/` | `metodologia` | `metodologia.html` | Todas las fórmulas, las fuentes y las reglas. |
 | `/calidad/` | `calidad` | `calidad.html` | Cada "—" de la web y su motivo. |
