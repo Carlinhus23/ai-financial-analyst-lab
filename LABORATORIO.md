@@ -17,6 +17,9 @@ la sesión de Claude Code y caducan a los 7 días.
    `src/` no importa Django, tests sin internet, nunca leer `.env`).
 5. Tests nuevos para lo nuevo. `pytest` y `ruff check .` limpios. Si algo
    falla y no se arregla en esa vuelta: `git restore .` y anotar el motivo.
+5b. (23-12-2026) Actualizar el `TLDR.md` de cada carpeta tocada (y el de la
+   raíz si cambia una página o un archivo suelto), marcando "Lab:" lo nuevo.
+   Van en el mismo commit que la mejora.
 6. `.\fin.ps1 "<mensaje en inglés>"`: un commit por mejora, subido al lab.
 7. Guía de estudio, pestaña "Laboratorio (mejoras propuestas)": añadir una fila
    a la tabla de mejoras y una sección `### N. <nombre>` al final con:
@@ -24,6 +27,9 @@ la sesión de Claude Code y caducan a los 7 días.
    dificultad para Carlos (x/5 y por qué, según la escala de la pestaña) ·
    archivos tocados · cómo verlo · commit (para `git cherry-pick`) ·
    de qué mejoras anteriores depende.
+   Si la conexión con Claude Docs no está (pasó el 23-12-2026), escribir esa
+   fila y esa sección en `GUIA_PENDIENTE.md` (mismo formato) y pasarlas a la
+   guía en cuanto vuelva; luego vaciar el archivo.
 8. Mover la idea a "Hechas" abajo, con el hash del commit.
 9. Contar a Carlos en 3-4 líneas qué se ha hecho y la frase de venta.
 
@@ -175,7 +181,12 @@ Cola nueva (07-11-2026), pequeñas y sin tocar la base:
 18. Descargar la tabla de Comparar en CSV (como la mejora 8).
 19. Test que abre todas las páginas de la web y comprueba que dan 200.
 Loop parado por Carlos el 07-11-2026 tras la idea 15 (la 16 no se empezó).
-Siguiente: idea 16.
+
+- TLDR por carpeta (23-12-2026, pedido por Carlos): un `TLDR.md` en cada
+  carpeta, explicado "para alguien de 17 años", adaptado al lab (marca
+  "Lab:" lo que no está en el principal). Guía: mejora 25 (en
+  `GUIA_PENDIENTE.md` hasta que vuelva Claude Docs).
+Loop reanudado el 23-12-2026. Siguiente: idea 16.
 Para probar algo que solo se ve al desplazarse: copiar la página con curl al
 scratchpad, añadir un <script> que haga scrollTop/scrollLeft, y capturar con
 --virtual-time-budget=3000 (las anclas #X en Edge sin ventana no son fiables).
