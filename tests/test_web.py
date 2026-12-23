@@ -1,4 +1,5 @@
 import pytest
+from django.urls import get_resolver, reverse
 
 from src import pipeline
 from web import views
@@ -529,3 +530,23 @@ def test_calidad_lista_los_vacios_con_su_motivo(client, db_con_aapl, monkeypatch
     assert "Falta en la SEC: beneficio bruto" in texto
     assert "/empresa/AAPL/" in texto
     assert "/calidad/" in client.get("/metodologia/").text  # enlace desde Metodología
+
+
+def test_todas_las_paginas_responden(client, db_con_aapl, monkeypatch):
+    # Recorre TODAS las direcciones de config/urls.py (salvo el admin), así que
+    # una página nueva queda probada sin tocar este test. La IA es falsa: sin
+    # internet.
+    argumentos = {"empresa": {"symbol": "AAPL"}, "empresa_csv": {"symbol": "AAPL"}}
+    consultas = {"comparar_ia": "?a=AAPL&b=KO"}
+    monkeypatch.setattr(views, "comparar_empresas", lambda *a: ("Texto.", "x", []))
+    monkeypatch.setattr(views, "explicar_empresa", lambda *a: ("Texto.", "x", []))
+
+    nombres = [p.name for p in get_resolver().url_patterns if getattr(p, "name", None)]
+    assert len(nombres) >= 8  # inicio, empresa, csv... (si no, algo no se ha leído)
+    for nombre in nombres:
+        url = reverse(nombre, kwargs=argumentos.get(nombre)) + consultas.get(nombre, "")
+        if nombre == "comparar_ia":  # pide dos empresas con datos
+            monkeypatch.setattr(views, "_empresas_disponibles", lambda: ["AAPL", "KO"])
+        assert client.get(url).status_code == 200, url
+    # Y la página de empresa con la explicación de la IA abierta.
+    assert client.get("/empresa/AAPL/?explicar=1").status_code == 200

@@ -16,7 +16,7 @@ Cada archivo prueba el archivo de `src/` o `web/` con el mismo nombre:
 | `test_explicador.py` | La conexión con Gemini, con un Gemini falso. |
 | `test_verificador.py` | **Lab:** que se detectan las cifras que la IA se inventa. |
 | `test_pipeline.py` | Que el director de orquesta llama a todo en orden. |
-| `test_web.py` | Que cada página carga y enseña lo que debe. |
+| `test_web.py` | Que cada página carga y enseña lo que debe. **Lab:** `test_todas_las_paginas_responden` abre todas las direcciones de `config/urls.py`, también las que se añadan en el futuro. |
 | `conftest.py` | Datos falsos compartidos (una "Apple" inventada) que usan los demás tests. |
 
 En el lab hay 155 tests (en el principal, 94).
