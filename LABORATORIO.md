@@ -207,6 +207,7 @@ COLA 16-19 TERMINADA. Cola nueva (23-12-2026), pequeñas y sin tocar la base:
     (/comparar/#AAPL con :target en CSS).
 23. Página de empresa: "año fiscal 2025 = de oct-2024 a sep-2025" (fecha de
     cierre de cada ejercicio, que ya está en la base) bajo la tabla.
+Loop parado por Carlos el 23-12-2026 tras la idea 19 (la 20 no se empezó).
 Siguiente: idea 20. Ojo: en PowerShell, no usar `2>&1` con fin.ps1 (los avisos
 de git salen como error aunque el commit y el push funcionen).
 Para probar algo que solo se ve al desplazarse: copiar la página con curl al
