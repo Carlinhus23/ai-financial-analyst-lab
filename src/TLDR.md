@@ -21,7 +21,7 @@
 | `obtener_ratios`, `obtener_perfil`, `obtener_comparacion`, `listar_empresas` | Leen de la base y calculan; no llaman a internet. |
 | `ficha_empresa` | El texto con todas las cifras que se le da a la IA. |
 | `explicar_empresa` | La IA explica una empresa (con `nueva=True`, pide otra explicación). |
-| `comparar_empresas` | **Lab:** la IA compara dos empresas con sus dos fichas. |
+| `comparar_empresas` | **Lab:** la IA compara dos empresas con sus dos fichas (con `nueva=True`, pide otra comparación). |
 | `obtener_calidad` | **Lab:** qué ratios salen "—" y por qué. |
 
 En el lab, las dos de la IA pasan por `_explicar_con_memoria`: si esa misma ficha ya se explicó, devuelve la guardada al instante; si no, llama a Gemini y la guarda. Y siempre pasa el verificador.

@@ -408,7 +408,9 @@ def test_comparar_tiene_el_formulario_de_comparar_con_ia(client, db_con_aapl):
 def test_comparar_ia_muestra_la_comparacion(client, db_con_aapl, monkeypatch):
     monkeypatch.setattr(views, "_empresas_disponibles", lambda: ["AAPL", "KO"])
     monkeypatch.setattr(
-        views, "comparar_empresas", lambda a, b, r: ("KO debe más.", "gemini-x", [])
+        views,
+        "comparar_empresas",
+        lambda a, b, r, nueva: ("KO debe más.", "gemini-x", []),
     )
 
     texto = client.get("/comparar/ia/?a=aapl&b=KO").text
@@ -465,6 +467,23 @@ def test_pedir_otra_explicacion_ignora_la_guardada(client, db_con_aapl, monkeypa
 
     assert pedidas == [False, True]
     assert 'href="?explicar=nueva"' in texto  # el botón sale bajo la explicación
+
+
+def test_pedir_otra_comparacion_ignora_la_guardada(client, db_con_aapl, monkeypatch):
+    monkeypatch.setattr(views, "_empresas_disponibles", lambda: ["AAPL", "KO"])
+    pedidas = []
+
+    def comparar_falso(a, b, ruta, nueva):
+        pedidas.append(nueva)
+        return "KO debe más.", "gemini-x", []
+
+    monkeypatch.setattr(views, "comparar_empresas", comparar_falso)
+
+    texto = client.get("/comparar/ia/?a=AAPL&b=KO").text
+    client.get("/comparar/ia/?a=AAPL&b=KO&nueva=1")
+
+    assert pedidas == [False, True]
+    assert 'href="?a=AAPL&amp;b=KO&amp;nueva=1"' in texto  # botón bajo la comparación
 
 
 def test_calidad_lista_los_vacios_con_su_motivo(client, db_con_aapl, monkeypatch):

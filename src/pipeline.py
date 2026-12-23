@@ -149,13 +149,13 @@ def explicar_empresa(symbol, ruta_db=RUTA_DB, nueva=False):
     return _explicar_con_memoria(symbol, ficha, INSTRUCCIONES, ruta_db, nueva)
 
 
-def comparar_empresas(symbol_a, symbol_b, ruta_db=RUTA_DB):
+def comparar_empresas(symbol_a, symbol_b, ruta_db=RUTA_DB, nueva=False):
     # La IA compara dos empresas. Recibe las dos fichas, una detrás de otra,
     # así que el verificador comprueba las cifras contra las dos a la vez.
-    # Devuelve lo mismo que explicar_empresa.
+    # Devuelve lo mismo que explicar_empresa; nueva=True, igual que allí.
     ficha = ficha_empresa(symbol_a, ruta_db) + "\n\n" + ficha_empresa(symbol_b, ruta_db)
     clave = f"{symbol_a}+{symbol_b}"
-    return _explicar_con_memoria(clave, ficha, INSTRUCCIONES_COMPARAR, ruta_db)
+    return _explicar_con_memoria(clave, ficha, INSTRUCCIONES_COMPARAR, ruta_db, nueva)
 
 
 def _explicar_con_memoria(clave, ficha, instrucciones, ruta_db, nueva=False):

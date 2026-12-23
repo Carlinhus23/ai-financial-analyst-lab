@@ -167,3 +167,18 @@ def test_con_nueva_vuelve_a_llamar_a_gemini_y_guarda_la_nueva(
 
     assert nueva[0] == "Segunda."
     assert despues[0] == "Segunda."  # la guardada ahora es la nueva
+
+
+def test_comparar_con_nueva_vuelve_a_llamar_a_gemini(api_falsa, monkeypatch, tmp_path):
+    ruta_db = str(tmp_path / "test.duckdb")
+    pipeline.actualizar_empresa("AAPL", num_periodos=1, ruta_db=ruta_db)
+    pipeline.actualizar_empresa("KO", num_periodos=1, ruta_db=ruta_db)
+    respuestas = iter(["Primera.", "Segunda."])
+    monkeypatch.setattr(pipeline, "explicar", lambda f, i: (next(respuestas), "x"))
+
+    pipeline.comparar_empresas("AAPL", "KO", ruta_db)
+    nueva = pipeline.comparar_empresas("AAPL", "KO", ruta_db, nueva=True)
+    despues = pipeline.comparar_empresas("AAPL", "KO", ruta_db)
+
+    assert nueva[0] == "Segunda."
+    assert despues[0] == "Segunda."

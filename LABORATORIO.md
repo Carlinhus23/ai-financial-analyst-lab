@@ -184,7 +184,7 @@ Loop parado por Carlos el 07-11-2026 tras la idea 15 (la 16 no se empezó).
 
 - TLDR por carpeta (23-12-2026, pedido por Carlos): un `TLDR.md` en cada
   carpeta, explicado "para alguien de 17 años", adaptado al lab (marca
-  "Lab:" lo que no está en el principal). Guía: mejora 25 (en
+  "Lab:" lo que no está en el principal) · `9aa6b5d` · 1/5. Guía: mejora 25 (en
   `GUIA_PENDIENTE.md` hasta que vuelva Claude Docs).
 Loop reanudado el 23-12-2026. Siguiente: idea 16.
 Para probar algo que solo se ve al desplazarse: copiar la página con curl al

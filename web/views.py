@@ -310,15 +310,18 @@ def metodologia(request):
 def comparar_ia(request):
     # La IA compara dos empresas elegidas en el formulario de Comparar
     # (/comparar/ia/?a=AAPL&b=MSFT). Solo empresas con datos y distintas.
+    # &nueva=1 pide otra comparación aunque haya una guardada.
     disponibles = _empresas_disponibles()
     a = request.GET.get("a", "").upper()
     b = request.GET.get("b", "").upper()
     if a not in disponibles or b not in disponibles or a == b:
         raise Http404("Elige dos empresas distintas con datos guardados.")
 
+    nueva = request.GET.get("nueva") == "1"
+
     explicacion, modelo, dudosas = None, None, []
     try:
-        explicacion, modelo, dudosas = comparar_empresas(a, b, _ruta_db())
+        explicacion, modelo, dudosas = comparar_empresas(a, b, _ruta_db(), nueva)
     except RuntimeError as error:
         explicacion = f"No se pudo generar la comparación: {error}"
 

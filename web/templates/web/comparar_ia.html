@@ -15,6 +15,9 @@
         <p><small>Comprobado: todas las cifras de la comparación están en las fichas de las dos empresas.</small></p>
       {% endif %}
       <small>La IA no calcula ni dice cuál es mejor: solo compara cifras ya calculadas, y puede equivocarse al interpretarlas.</small>
+      {% if modelo %}
+        <p><a href="?a={{ a }}&amp;b={{ b }}&amp;nueva=1" role="button" onclick="this.setAttribute('aria-busy', 'true'); this.textContent = 'La IA está escribiendo…';">Pedir otra comparación</a></p>
+      {% endif %}
     </footer>
   </article>
 
