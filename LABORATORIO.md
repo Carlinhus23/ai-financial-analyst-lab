@@ -189,7 +189,10 @@ Loop parado por Carlos el 07-11-2026 tras la idea 15 (la 16 no se empezó).
 Loop reanudado el 23-12-2026 (Claude Docs vuelve: mejora 25 ya en la guía).
 - Idea 16 · "Pedir otra comparación" (guía: mejora 26; `comparar_empresas(...,
   nueva)`, `&nueva=1`) · `77bf05f` · 1/5 (23-12-2026). Depende de 10, 17, 21, 23.
-Siguiente: idea 17. Ojo: en PowerShell, no usar `2>&1` con fin.ps1 (los avisos
+- Idea 17 · La IA compara con "mayor/menor", nunca "mejor/peor" (guía: mejora
+  27) · `7e33ed6` · 1/5 (23-12-2026). Probada con Gemini (AAPL/MSFT, KO/PEP).
+  Para llamar a Gemini desde un script por stdin: `load_dotenv(".env")`.
+Siguiente: idea 18. Ojo: en PowerShell, no usar `2>&1` con fin.ps1 (los avisos
 de git salen como error aunque el commit y el push funcionen).
 Para probar algo que solo se ve al desplazarse: copiar la página con curl al
 scratchpad, añadir un <script> que haga scrollTop/scrollLeft, y capturar con
@@ -205,4 +208,4 @@ Guía: tabla de mejoras `mrvek3gz8sk.80432` (cambia de id si se reescribe). Fila
 Ejemplos con cifras en la guía: sacarlas SIEMPRE de los datos reales.
 Para añadir una fila, LEER antes la tabla (`view` + `parentId`): si Carlos ha
 cambiado alguna Decisión, conservarla (mismo `index` en su dropdown). Secciones
-`### N.` al final de la pestaña (insert en root, end). Última rev: 46.
+`### N.` al final de la pestaña (insert en root, end). Última rev: 47.
