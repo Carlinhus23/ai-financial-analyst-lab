@@ -29,6 +29,8 @@ Reglas:
 - Si un dato aparece como "—", di que no está disponible y no lo estimes.
 - No digas que un ratio es alto o bajo en general: depende del sector.
 - No des recomendaciones de inversión.
+- Para comparar cifras usa solo "mayor", "menor" o "igual"; nunca "mejor",
+  "peor", "superior", "inferior", "favorable" ni "desfavorable".
 - Como máximo 5 párrafos cortos, en texto plano, sin asteriscos ni listas."""
 
 # Para comparar dos empresas: recibe sus dos fichas, una detrás de otra.
@@ -43,6 +45,8 @@ Reglas:
 - Si un dato aparece como "—", di que no está disponible y no lo estimes.
 - No digas cuál es mejor ni si un ratio es alto o bajo: depende del sector.
 - No des recomendaciones de inversión.
+- Para comparar cifras usa solo "mayor", "menor" o "igual"; nunca "mejor",
+  "peor", "superior", "inferior", "favorable" ni "desfavorable".
 - Como máximo 5 párrafos cortos, en texto plano, sin asteriscos ni listas."""
 
 

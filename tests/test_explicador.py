@@ -117,3 +117,10 @@ def test_al_comparar_envia_las_instrucciones_de_comparar(gemini_falso):
     sistema = llamadas[0]["json"]["system_instruction"]["parts"][0]["text"]
     assert sistema == explicador.INSTRUCCIONES_COMPARAR
     assert "No digas cuál es mejor" in sistema
+
+
+def test_las_instrucciones_prohiben_palabras_que_juzgan():
+    # "Superior" o "peor" juzgan un ratio, y eso depende del sector.
+    for instrucciones in (explicador.INSTRUCCIONES, explicador.INSTRUCCIONES_COMPARAR):
+        assert '"mayor", "menor" o "igual"' in instrucciones
+        assert '"superior", "inferior"' in instrucciones

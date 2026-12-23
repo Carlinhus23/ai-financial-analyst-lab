@@ -11,7 +11,7 @@
 
 ## Cómo funciona
 
-- **Dos juegos de instrucciones:** `INSTRUCCIONES` (explicar una empresa) e `INSTRUCCIONES_COMPARAR` (lab: comparar dos). Las dos le prohíben calcular, inventar datos, decir si un ratio es "alto" o "bajo" y dar consejos de inversión.
+- **Dos juegos de instrucciones:** `INSTRUCCIONES` (explicar una empresa) e `INSTRUCCIONES_COMPARAR` (lab: comparar dos). Las dos le prohíben calcular, inventar datos, decir si un ratio es "alto" o "bajo" y dar consejos de inversión. **Lab:** también le obligan a comparar solo con "mayor", "menor" o "igual" (nunca "mejor", "peor", "superior"...).
 - **Si un modelo está saturado** (error 503 o 429) o tarda más de 20 segundos, prueba el siguiente de la lista `MODELOS`. Si fallan todos, da un error claro y la web sigue funcionando.
 - **La clave** (`GEMINI_API_KEY`, en `.env`) va en una cabecera de la petición, nunca en la dirección: así no aparece en ningún mensaje de error.
 
